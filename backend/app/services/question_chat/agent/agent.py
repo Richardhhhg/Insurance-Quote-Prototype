@@ -7,9 +7,11 @@ from backend.app.services.question_chat.agent.prompts import (
     end_conversation_prompt,
     question_prompt,
 )
-from backend.app.services.question_chat.agent.states import (
+from backend.app.services.question_chat.agent.response_models import (
     AskQuestionResponse,
     EndConversationResponse,
+)
+from backend.app.services.question_chat.agent.states import (
     OverallState,
 )
 
