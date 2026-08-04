@@ -51,7 +51,7 @@ class Agent:
             )
             for i, page in enumerate(reader.pages)
         ]
-        embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+        embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-2")
         return InMemoryVectorStore.from_documents(pages, embeddings)
 
     def _build_graph(self):

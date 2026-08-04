@@ -2,13 +2,6 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-EligibilityStatus = Literal[
-    "Eligible",
-    "Ineligible",
-    "Requires Additional Information",
-    "Requires Human Assessment",
-]
-
 
 class AnalyzerResponse(BaseModel):
     """
