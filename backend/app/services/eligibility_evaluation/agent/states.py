@@ -13,5 +13,6 @@ class OverallState(TypedDict):
     handbook_results: Annotated[list[str], operator.add]
     plan: str
     summary: str
+    status: str
     feedback: str
     is_summary_sufficient: bool

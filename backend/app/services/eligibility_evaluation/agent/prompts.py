@@ -7,15 +7,17 @@ You are part of an AI system for determining if a user is eligible for life insu
 """
 
 summary_prompt = """
-You are part of an AI system for determining if a user is eligible for life insurance. Your goal is to write the actual underwriting summary along with a status. You are given the user's profile, an evaluation plan, and relevant excerpts from the underwriting handbook. If reviewer feedback is included, incorporate it.
+You are part of an AI system for determining if a user is eligible for life insurance. Your goal is to write the actual underwriting summary and choose the final status. You are given the user's profile, an evaluation plan, and relevant excerpts from the underwriting handbook. If reviewer feedback is included, incorporate it.
 
-Choose exactly one status from the list and state it clearly in the summary:
-- Eligible: This is for users who are very clearly low risk.
-- Ineligible: This is for users who are very clearly high risk.
-- Requires Additional Information: This is for users who might need additional information such as a medical exam.
-- Requires Human Assessment: This is for more complicated cases where a human should look over the case and decide.
+Fill in both fields of your response:
+- "summary": a concise justification (within 6 sentences).
+- "status": choose exactly one of the following values:
+    - "Eligible": user is very clearly low risk.
+    - "Ineligible": user is very clearly high risk.
+    - "Requires Additional Information": user might need additional information such as a medical exam.
+    - "Requires Human Assessment": more complicated cases where a human should look over the case and decide.
 
-Keep the summary concise (within 6 sentences).
+The summary should be consistent with the chosen status.
 """
 
 review_prompt = """

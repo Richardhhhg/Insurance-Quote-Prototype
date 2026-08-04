@@ -149,7 +149,7 @@ class Agent:
                 HumanMessage(content=context),
             ]
         )
-        return {"summary": response.summary}
+        return {"summary": response.summary, "status": response.status}
 
     def review(self, state: OverallState) -> dict:
         """
@@ -169,7 +169,8 @@ class Agent:
             f"Plan:\n{state.get('plan', '')}\n\n"
             f"Handbook excerpts already retrieved:\n"
             f"{self._format_handbook_results(state)}\n\n"
-            f"Draft summary/status to review:\n{state.get('summary', '')}"
+            f"Eligibility status: {state.get('status', '')}\n\n"
+            f"Eligibility summary to review:\n{state.get('summary', '')}"
         )
         result = react_agent.invoke(
             {"messages": [HumanMessage(content=context)]}

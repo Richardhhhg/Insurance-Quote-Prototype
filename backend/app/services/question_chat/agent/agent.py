@@ -21,9 +21,12 @@ class Agent:
         self.graph = self._build_graph()
 
     def invoke(self, user_message: str, thread_id: str) -> dict:
+        initial_messages = (
+            [HumanMessage(content=user_message)] if user_message else []
+        )
         return self.graph.invoke(
             {
-                "messages": [HumanMessage(content=user_message)],
+                "messages": initial_messages,
                 "end_conversation": False,
             },
             config={"configurable": {"thread_id": thread_id}},

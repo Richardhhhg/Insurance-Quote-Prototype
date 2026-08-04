@@ -10,5 +10,4 @@ class EligibilityEvaluationInput:
 @dataclass(slots=True)
 class EligibilityEvaluationOutput:
     summary: str
-    feedback: str
-    is_summary_sufficient: bool
+    status: str

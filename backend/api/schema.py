@@ -11,13 +11,15 @@ class ProfileRequest(BaseModel):
     coverage: float
 
 class ProfileResponse(BaseModel):
-    pass
+    id: str
 
 class ConversationRequest(BaseModel):
     """
-    Posting the user's message into the ai conversation agent.
+    Posting the user's message into the ai conversation agent. The first call
+    of an assessment should send an empty `user_message` so the AI asks the
+    initial question.
     """
-    user_message: str
+    user_message: str = ""
 
 class ConversationResponse(BaseModel):
     bot_message: str
@@ -29,11 +31,11 @@ class EvaluateRequest(BaseModel):
 class EvaluateResponse(BaseModel):
     pass
 
-class StatusRequest(BaseModel):
+class EvaluationProgressRequest(BaseModel):
     pass
 
-class StatusResponse(BaseModel):
-    status: str
+class EvaluationProgressResponse(BaseModel):
+    evaluation_complete: bool
 
 class SummaryRequest(BaseModel):
     pass

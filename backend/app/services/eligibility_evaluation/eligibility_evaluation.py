@@ -18,6 +18,5 @@ class EligibilityEvaluation:
         )
         return EligibilityEvaluationOutput(
             summary=result.get("summary", ""),
-            feedback=result.get("feedback", ""),
-            is_summary_sufficient=result.get("is_summary_sufficient", False),
+            status=result.get("status", ""),
         )
