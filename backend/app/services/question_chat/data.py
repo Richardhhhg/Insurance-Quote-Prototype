@@ -5,6 +5,7 @@ from dataclasses import dataclass
 class QuestionChatInput:
     user_message: str
     thread_id: str
+    user_profile: dict
 
 
 @dataclass(slots=True)

@@ -33,10 +33,13 @@ async def conversation(request: Request):
     input_data = ConversationRequest(**data)
     question_chat = request.app.state.question_chat
     store = request.app.state.store
+    assessment = store.get(assessment_id)
     chat_output = await asyncio.to_thread(
         question_chat.invoke,
         QuestionChatInput(
-            user_message=input_data.user_message, thread_id=assessment_id
+            user_message=input_data.user_message,
+            thread_id=assessment_id,
+            user_profile=assessment.user_profile,
         ),
     )
     store.update_chat(

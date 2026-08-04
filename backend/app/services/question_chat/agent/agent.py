@@ -20,10 +20,18 @@ class Agent:
     def __init__(self):
         self.graph = self._build_graph()
 
-    def invoke(self, user_message: str, thread_id: str) -> dict:
-        initial_messages = (
-            [HumanMessage(content=user_message)] if user_message else []
-        )
+    def invoke(self, user_message: str, thread_id: str, user_profile: dict) -> dict:
+        if not user_message:
+            initial_messages = [
+                HumanMessage(
+                    content=(
+                        f"Applicant profile: {user_profile}. "
+                        "Ask the first underwriting follow-up question."
+                    )
+                )
+            ]
+        else:
+            initial_messages = [HumanMessage(content=user_message)]
         return self.graph.invoke(
             {
                 "messages": initial_messages,
@@ -56,7 +64,12 @@ class Agent:
         return builder.compile(checkpointer=memory_checkpointer)
 
     def check_is_done(self, state: OverallState) -> dict:
-        prompt = [SystemMessage(content=end_conversation_prompt.strip())] + state["messages"]
+        messages = state.get("messages") or []
+        # First turn: only the profile kickoff exists — skip Gemini.
+        if not any(getattr(m, "type", None) == "ai" for m in messages):
+            return {"end_conversation": False}
+
+        prompt = [SystemMessage(content=end_conversation_prompt.strip())] + messages
         response = self.end_convo_llm.invoke(prompt)
         if response.end_conversation:
             return {
