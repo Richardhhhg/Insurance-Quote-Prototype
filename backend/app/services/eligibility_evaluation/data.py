@@ -1,10 +1,14 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(slots=True)
 class EligibilityEvaluationInput:
-    pass
+    user_profile: dict
+    questioning_messages: list = field(default_factory=list)
+
 
 @dataclass(slots=True)
 class EligibilityEvaluationOutput:
-    pass
+    summary: str
+    feedback: str
+    is_summary_sufficient: bool
