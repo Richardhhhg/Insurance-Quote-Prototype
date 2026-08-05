@@ -1,1 +1,3 @@
 # Insurance Eligibility Assessment Prototype
+
+# THIS README HAS YET TO BE IMPLEMENTED, PLEASE COME BACK WHEN IT IS COMPLETE
