@@ -28,4 +28,4 @@ This project uses 2 AI agents. There is the initial adaptive questioning agent (
 
 3. After evaluation, the user sees an assessment summary and eligibility status.
 
-![Sample result](images/sample%20result.png)
+![Sample result](images/sample%assessment.png)
