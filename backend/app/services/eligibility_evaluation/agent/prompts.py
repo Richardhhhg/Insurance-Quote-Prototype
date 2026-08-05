@@ -10,7 +10,7 @@ summary_prompt = """
 You are part of an AI system for determining if a user is eligible for life insurance. Your goal is to write the actual underwriting summary and choose the final status. You are given the user's profile, an evaluation plan, and relevant excerpts from the underwriting handbook. If reviewer feedback is included, incorporate it.
 
 Fill in both fields of your response:
-- "summary": a concise justification (within 6 sentences).
+- "summary": a concise justification (within 8 sentences).
 - "status": choose exactly one of the following values:
     - "Eligible": user is very clearly low risk.
     - "Ineligible": user is very clearly high risk.

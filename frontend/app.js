@@ -70,6 +70,20 @@ function addMessage(text, role) {
     messages.scrollTop = messages.scrollHeight;
 }
 
+function showTypingIndicator() {
+    const el = document.createElement("div");
+    el.className = "message ai typing";
+    el.id = "typing-indicator";
+    el.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+    const messages = document.getElementById("messages");
+    messages.appendChild(el);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function hideTypingIndicator() {
+    document.getElementById("typing-indicator")?.remove();
+}
+
 async function sendChat(userMessage) {
     const input = document.getElementById("chat-input");
     const form = document.getElementById("chat-form");
@@ -81,12 +95,16 @@ async function sendChat(userMessage) {
         addMessage(userMessage, "user");
     }
 
+    showTypingIndicator();
+
     const res = await fetch(`/api/assessments/${state.assessmentId}/chat/user`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({user_message: userMessage}),
     });
     const data = await res.json();
+
+    hideTypingIndicator();
     addMessage(data.bot_message, "ai");
 
     if (data.end_conversation) {
